@@ -1,0 +1,88 @@
+# PW-style rules to interpret NF evidence text into AMR calls + reasons.
+# You can edit tokens to match your NF evidence strings exactly.
+# Matching is case-insensitive substring.
+
+[pw_rules]
+
+[pw_rules.AZM]
+# High-confidence macrolide resistance via 23S mutations; also allow mtrR promoter -57del + efflux as supportive.
+[[pw_rules.AZM.rules]]
+when_any = ["23S_rDNA c2611t", "23S rRNA c2611t", "c2611t", "23S_rDNA a2059g", "23S rRNA a2059g", "a2059g", "23S_rDNA c2597t", "c2597t"]
+call = "R"
+reason = "23S rRNA macrolide resistance mutation"
+
+[[pw_rules.AZM.rules]]
+when_all = ["mtrR_promoter -57del", "mtrR promoter -57del"]
+call = "R"
+reason = "mtrR promoter -57del (efflux upregulation)"
+
+[[pw_rules.AZM.rules]]
+when_any = ["rplD g70d", "rplD g70", "rplV"]
+call = "R"
+reason = "Large ribosomal subunit mutation (macrolide reduced susceptibility)"
+
+[[pw_rules.AZM.rules]]
+default = "S"
+
+[pw_rules.CIP]
+[[pw_rules.CIP.rules]]
+when_any = ["gyrA s91f", "gyrA d95g", "gyrA d95a", "parC s87r", "parC e91g", "parC d86n"]
+call = "R"
+reason = "QRDR mutations (gyrA/parC) associated with fluoroquinolone resistance"
+
+[[pw_rules.CIP.rules]]
+default = "S"
+
+[pw_rules.TCY]  # tetracycline
+[[pw_rules.TCY.rules]]
+when_any = ["tetM", "tet m", "rpsJ v57m", "rpsJ v57i"]
+call = "R"
+reason = "TetM or rpsJ V57 mutations"
+
+[[pw_rules.TCY.rules]]
+default = "S"
+
+[pw_rules.SPT]  # spectinomycin
+[[pw_rules.SPT.rules]]
+when_any = ["rpsE k28e", "rpsE 28", "rpsE mutation"]
+call = "R"
+reason = "rpsE mutation linked to spectinomycin resistance"
+
+[[pw_rules.SPT.rules]]
+default = "S"
+
+[pw_rules.PEN]
+[[pw_rules.PEN.rules]]
+when_any = ["blaTEM", "ponA1 l421p", "penA mosaic", "mtrR_promoter -57del"]
+call = "R"
+reason = "Beta-lactamase or PBP/efflux changes linked to penicillin resistance"
+
+[[pw_rules.PEN.rules]]
+default = "S"
+
+[pw_rules.CRO]  # ceftriaxone
+[[pw_rules.CRO.rules]]
+when_any = ["penA mosaic", "penA a501v", "penA a501t", "porB g120", "porB a121", "penA ins346d", "penA 346d"]
+call = "R"
+reason = "penA/porB alterations associated with ESC reduced susceptibility"
+
+[[pw_rules.CRO.rules]]
+default = "S"
+
+[pw_rules.CFM]  # cefixime
+[[pw_rules.CFM.rules]]
+when_any = ["penA mosaic", "penA a501v", "penA a501t", "porB g120", "porB a121", "penA ins346d", "penA 346d"]
+call = "R"
+reason = "penA/porB alterations associated with ESC reduced susceptibility"
+
+[[pw_rules.CFM.rules]]
+default = "S"
+
+[pw_rules.SMX]
+[[pw_rules.SMX.rules]]
+when_any = ["folP r228s", "folp r228", "folp mutation"]
+call = "R"
+reason = "folP change associated with sulfonamide resistance"
+
+[[pw_rules.SMX.rules]]
+default = "S"
