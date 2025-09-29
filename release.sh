@@ -26,6 +26,7 @@ git push origin "${TAG}"
 ASSETS=()
 [ -f README_EN.pdf ] && ASSETS+=("README_EN.pdf")
 [ -f README_TH.pdf ] && ASSETS+=("README_TH.pdf")
+[ -f requirements.txt ] && ASSETS+=("requirements.txt")
 
 # Create (or update) the GitHub Release
 gh release create "${TAG}" "${ASSETS[@]}" \
